@@ -1,0 +1,72 @@
+<div class="card">
+  <div class="card-body">
+    <form #stuForm="ngForm" (ngSubmit)="onAddStudent()">
+      <div class="form-group">
+        <label for="fname">First Name</label>
+        <input
+          ngModel
+          required
+      
+          type="text"
+          name="fname"
+          class="form-control"
+
+        />
+       
+      </div>
+      <div class="form-group">
+        <label for="lname">Last Name</label>
+        <input
+          ngModel
+          required
+         
+          type="text"
+          name="lname"
+          class="form-control"
+        
+        />
+   
+      </div>
+      <div class="form-group">
+        <label for="contact">Contact</label>
+        <input
+          ngModel
+          required
+          #contact="ngModel"
+          type="numbers"
+          name="contact"
+          class="form-control"
+         
+        />
+
+        
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          ngModel
+          required
+          #email="ngModel"
+          type="text"
+          name="email"
+          class="form-control"
+          pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
+          placeholder="Ex : ro@gmail.com"
+        />
+        <div *ngIf="email.touched && email.dirty">
+          <strong class="text-danger" *ngIf="email.hasError('pattern')"
+            >Please enter valid email...</strong
+          >
+        </div>
+      </div>
+
+      <button  *ngIf="!isInEditMode" class="w-100"  mat-raised-button color="primary" type="submit">
+        Add Student
+      </button>
+       <button *ngIf="isInEditMode" class="w-100"  mat-raised-button color="accent" type="button" (click)="onUpdateStudent()">
+        Update Student
+      </button>
+    </form>
+  </div>
+</div>
